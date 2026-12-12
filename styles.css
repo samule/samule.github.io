@@ -67,6 +67,26 @@ h2 {font-size: clamp(36px, 3.3vw, 54px); letter-spacing: -.06em}
 .project {display: flex; flex-direction: column}
 .cover {overflow: hidden; border-radius: 16px; background: #efefed}
 .cover img {display: block; width: 100%; height: auto; transition: transform .5s}
+.capture {position: relative}
+.capture::after {
+  content: "";
+  position: absolute;
+  inset: 18% 18% 24%;
+  border: 1.5px dashed white;
+  box-shadow: 0 0 0 500px rgb(25 14 50 / 13%);
+}
+.capture svg {
+  position: absolute;
+  z-index: 1;
+  left: 81%;
+  top: 74%;
+  width: 8%;
+  height: auto;
+  stroke: white;
+  stroke-width: 2;
+  fill: var(--ink);
+  filter: drop-shadow(0 2px 3px #0004);
+}
 .label {margin: 21px 0 6px; color: var(--gray); font-size: 13px; font-weight: 500}
 h3 {display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(21px, 1.75vw, 28px); line-height: 1.24; letter-spacing: -.045em; font-weight: 600}
 h3 svg {width: 21px; height: 21px}
@@ -100,7 +120,6 @@ figure {margin-bottom: 16px}
 figure:not([hidden]) + figure:not([hidden]) {margin-top: 24px}
 figcaption {margin-top: 30px; font-size: 14px; color: var(--gray)}
 figcaption strong {display: block; font-size: 18px; font-weight: 600; color: var(--ink)}
-figure summary {display: flex; align-items: center; width: fit-content; gap: 10px; font-size: 14px; font-weight: 550; padding: 14px 0}
 footer {background: var(--ink); color: var(--paper)}
 footer .block {padding-bottom: 32px}
 footer h2 {font-size: clamp(62px, 6.8vw, 104px)}

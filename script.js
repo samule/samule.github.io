@@ -53,9 +53,6 @@ showQuote(0);
 find('#controls').hidden = false;
 find('#controls button:first-child').onclick = () => showQuote(current - 1);
 find('#controls button:last-child').onclick = () => showQuote(current + 1);
-document.querySelectorAll('[data-ian]').forEach(link => {
-  link.onclick = () => showQuote(0);
-});
 
 const copy = find('#copy');
 copy.hidden = !navigator.clipboard;
