@@ -12,9 +12,16 @@
   <meta property="og:image" content="https://samule.github.io/assets/fitz-roy.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7f3">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'night') {
+        document.documentElement.classList.add('night');
+      }
+    } catch {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=ef16ef03">
-  <script src="script.js?v=b37a603f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=71d24882">
+  <script src="script.js?v=406dd291" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,7 +41,13 @@
   <a class="skip" href="#projects">Skip to projects</a>
   <header id="hero">
     <nav class="wrap" aria-label="Main">
-      <a class="brand" href="#hero"><img src="assets/mark.svg" width="42" height="30" alt=""> Santiago Mulé</a>
+      <a class="brand" href="#hero">
+        <svg aria-hidden="true" viewBox="0 0 50 36">
+          <circle cx="12" cy="9" r="6" fill="var(--accent)"/>
+          <path fill="currentColor" d="M0 33 18.4 5.4 24 14l-12.6 19zm16 0L36 3l14 30H39L34 21l-7.8 12z"/>
+        </svg>
+        Santiago Mulé
+      </a>
       <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
       <div id="links">
         <a href="#about">About</a>
@@ -42,12 +55,21 @@
         <a href="#experience">Experience</a>
         <a href="#impact">Recommendations</a>
       </div>
-      <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <div class="nav-actions">
+        <button id="theme" type="button" aria-label="Night mode" aria-pressed="false" hidden>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
+          </svg>
+        </button>
+        <a class="pill talk" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#ne"/></svg></a>
+      </div>
     </nav>
   </header>
   <main>
     <section class="intro" id="about" aria-labelledby="name">
-      <img class="mountain" src="assets/fitz-roy.webp" fetchpriority="high" width="1536" height="1024" alt="">
+      <img class="mountain" src="assets/fitz-roy.webp" data-night="assets/fitz-roy-night.webp" fetchpriority="high" width="1536" height="1024" alt="">
       <div class="wrap">
         <p class="availability"><span></span>Open to select opportunities</p>
         <h1 id="name">Santiago Mulé<span>.</span></h1>
@@ -76,7 +98,7 @@
         <article class="project">
           <a href="https://github.com/samule/screenhoster#readme" target="_blank" rel="noopener">
             <div class="cover capture">
-              <img src="assets/screen-hoster.webp" width="960" height="640" alt="">
+              <img src="assets/screen-hoster.webp" data-night="assets/screen-hoster-night.webp" width="960" height="640" alt="">
               <svg aria-hidden="true" viewBox="0 0 32 36"><path d="M4 3v26l7-7 5 11 6-3-5-10h10Z"/></svg>
             </div>
             <p class="label">Personal · macOS automation</p>
@@ -87,7 +109,7 @@
         </article>
         <article class="project">
           <a href="https://samule.github.io/monitor-inmobiliario/" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/monitor.webp" width="960" height="640" alt=""></div>
+            <div class="cover"><img src="assets/monitor.webp" data-night="assets/monitor-night.webp" width="960" height="640" alt=""></div>
             <p class="label">Personal · Data visualization</p>
             <h3>Buenos Aires housing <svg aria-hidden="true"><use href="#ne"/></svg></h3>
           </a>
@@ -96,7 +118,7 @@
         </article>
         <article class="project">
           <a href="https://samule.github.io/f1-data/" target="_blank" rel="noopener">
-            <div class="cover"><img src="assets/race.webp" width="960" height="640" alt=""></div>
+            <div class="cover"><img src="assets/race.webp" data-night="assets/race-night.webp" width="960" height="640" alt=""></div>
             <p class="label">Personal · Sports analytics</p>
             <h3>F1 Race Replay <svg aria-hidden="true"><use href="#ne"/></svg></h3>
           </a>

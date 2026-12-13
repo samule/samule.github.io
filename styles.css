@@ -12,36 +12,57 @@
   --line: #dadad5;
   --space: clamp(58px, 5vw, 88px);
 }
+:root.night {
+  color-scheme: dark;
+  --ink: #f5f5f2;
+  --paper: #10131a;
+  --page: #141820;
+  --gray: #b9bfc9;
+  --accent: #ff744c;
+  --line: #323844;
+  --outline: #626976;
+  --panel: #1b202a;
+  --footer: #0b0e13;
+  --hover: #ff8865;
+  --focus: #94c8ff;
+}
 * {box-sizing: border-box}
 [hidden] {display: none !important}
 body, h1, h2, h3, h4, p, figure, blockquote {margin: 0}
-body {background: #fdfdfa; color: var(--ink); font: 400 16px/1.6 Inter, Arial, sans-serif; letter-spacing: -.018em; -webkit-font-smoothing: antialiased}
+body {background: var(--page, #fdfdfa); color: var(--ink); font: 400 16px/1.6 Inter, Arial, sans-serif; letter-spacing: -.018em; -webkit-font-smoothing: antialiased}
 a, button, summary {color: inherit; text-decoration: none; cursor: pointer; transition: color .2s, background .2s, border-color .2s}
 button {border: 0; padding: 0; background: none; font: inherit; letter-spacing: inherit}
-a:focus-visible, button:focus-visible, summary:focus-visible {outline: 3px solid #2070b6; outline-offset: 5px}
+a:focus-visible, button:focus-visible, summary:focus-visible {outline: 3px solid var(--focus, #2070b6); outline-offset: 5px}
 ::selection {background: #ffbea7; color: #191917}
 svg {width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round}
 .symbols {position: absolute; width: 0; height: 0}
-.skip {position: fixed; z-index: 5; top: -100px; left: 5%; padding: 10px 18px; background: white}
+.skip {position: fixed; z-index: 5; top: -100px; left: 5%; padding: 10px 18px; background: var(--page, white)}
 .skip:focus {top: 10px}
 .wrap {width: min(86%, 1280px); margin-inline: auto}
 header, .intro {background: var(--paper)}
 header {position: relative; z-index: 2}
 nav, .brand, #links, .pill, .actions, .social, .location, .location span, .availability, .text-link, .section-head, #controls, .email, .bottom {display: flex; align-items: center}
-nav {height: clamp(82px, 6.6vw, 105px); gap: clamp(28px, 3.6vw, 72px); font-size: 14px; font-weight: 500}
+nav {height: clamp(82px, 6.6vw, 105px); gap: clamp(28px, 3.6vw, 72px); font-size: 14px; font-weight: 500; white-space: nowrap}
 .brand {gap: 11px; margin-right: auto; font-weight: 680; font-size: 20px; letter-spacing: -.055em}
-.brand img {width: 41px; height: auto}
+.brand svg {width: 41px; height: auto; stroke: none}
 #links {gap: clamp(24px, 2.65vw, 48px)}
+.nav-actions {display: flex; align-items: center; gap: 14px}
+#theme {display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--outline, #c6c5be); border-radius: 50%}
+#theme svg {width: 20px; height: 20px}
+#theme[aria-pressed="false"] .sun, #theme[aria-pressed="true"] .moon {display: none}
 .menu {display: none}
-.pill {justify-content: center; height: 50px; padding: 0 23px; gap: 15px; font-size: 15px; font-weight: 550; border-radius: 50px; border: 1px solid #b9b9b4}
+.pill {justify-content: center; height: 50px; padding: 0 23px; gap: 15px; font-size: 15px; font-weight: 550; border-radius: 50px; border: 1px solid var(--outline, #b9b9b4)}
 .talk {height: 43px; font-size: 14px; padding: 0 20px; gap: 12px; border-color: var(--ink)}
 .pill svg {stroke-width: 2}
 .talk svg {width: 16px}
-.primary, .talk {color: white; background: var(--ink); border-color: var(--ink)}
+.primary, .talk {color: var(--footer, white); background: var(--ink); border-color: var(--ink)}
 .intro {scroll-margin-top: 110px; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid #e7e6df}
 .mountain {position: absolute; bottom: 0; right: 0; width: min(64vw, 1000px); height: auto; max-height: 100%; object-fit: cover; object-position: center top; z-index: -1; mask-image: linear-gradient(to right, transparent, black 30%), linear-gradient(to bottom, transparent, black 12%); mask-composite: intersect}
 .intro .wrap {padding-block: clamp(65px, 6vw, 100px) clamp(54px, 5vw, 86px)}
 .availability {gap: 11px; font-size: 14px; font-weight: 500; color: #444640}
+.night .availability, .night .location {color: var(--gray)}
+.night .availability span {background: #52d591; box-shadow: 0 0 0 4px #52d59120}
+.night .intro, .night .location span + span {border-color: var(--line)}
 .availability span {width: 8px; height: 8px; background: #299a57; border-radius: 50%; box-shadow: 0 0 0 4px #299a5719; margin-left: 4px}
 h1, h2 {font-weight: 610; line-height: 1.08; letter-spacing: -.072em}
 h1 {font-size: clamp(68px, 6.85vw, 105px); margin: 23px 0 12px -.05em}
@@ -65,7 +86,7 @@ h2 {font-size: clamp(36px, 3.3vw, 54px); letter-spacing: -.06em}
 #more[aria-expanded="true"] svg, details[open] summary svg {transform: rotate(45deg)}
 .grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2vw, 34px)}
 .project {display: flex; flex-direction: column}
-.cover {overflow: hidden; border-radius: 16px; background: #efefed}
+.cover {overflow: hidden; border-radius: 16px; background: var(--panel, #efefed)}
 .cover img {display: block; width: 100%; height: auto; transition: transform .5s}
 .capture {position: relative}
 .capture::after {
@@ -84,7 +105,7 @@ h2 {font-size: clamp(36px, 3.3vw, 54px); letter-spacing: -.06em}
   height: auto;
   stroke: white;
   stroke-width: 2;
-  fill: var(--ink);
+  fill: #191917;
   filter: drop-shadow(0 2px 3px #0004);
 }
 .label {margin: 21px 0 6px; color: var(--gray); font-size: 13px; font-weight: 500}
@@ -110,9 +131,9 @@ summary strong {font-size: 23px; font-weight: 580; letter-spacing: -.04em}
 details p {color: var(--gray); text-wrap: pretty; max-width: 72ch; margin-bottom: 12px}
 #experience details p {margin-left: calc(24% + 20px)}
 details p:last-child {margin-bottom: 32px}
-.quotes {background: #efeee9}
+.quotes {background: var(--panel, #efeee9)}
 #controls {gap: 16px; font-size: 14px; font-variant-numeric: tabular-nums}
-#controls button, #copy {border: 1px solid #c6c5be}
+#controls button, #copy {border: 1px solid var(--outline, #c6c5be)}
 #controls button:first-child {transform: rotate(180deg)}
 .slides {max-width: 970px}
 blockquote {font-size: clamp(23px, 2.1vw, 34px); line-height: 1.4; letter-spacing: -.035em; font-weight: 440; text-wrap: pretty}
@@ -120,7 +141,7 @@ figure {margin-bottom: 16px}
 figure:not([hidden]) + figure:not([hidden]) {margin-top: 24px}
 figcaption {margin-top: 30px; font-size: 14px; color: var(--gray)}
 figcaption strong {display: block; font-size: 18px; font-weight: 600; color: var(--ink)}
-footer {background: var(--ink); color: var(--paper)}
+footer {background: var(--footer, #191917); color: #f8f7f3}
 footer .block {padding-bottom: 32px}
 footer h2 {font-size: clamp(62px, 6.8vw, 104px)}
 .email {margin-top: 22px; gap: 16px; position: relative; font-size: clamp(20px, 2.3vw, 36px); letter-spacing: -.04em}
@@ -130,7 +151,8 @@ footer h2 {font-size: clamp(62px, 6.8vw, 104px)}
 .bottom > span {margin-right: auto; color: #b4b4ac}
 .bottom a:last-child {margin-left: auto}
 @media (hover:hover) {
-  #links a:hover, .social a:hover, .text-link:hover, .entry a:hover, .project a:hover h3, summary:hover, footer a:hover {color: #ce4118}
+  #links a:hover, .social a:hover, .text-link:hover, .entry a:hover, .project a:hover h3, summary:hover {color: var(--hover, #ce4118)}
+  #theme:hover {color: var(--hover, #ce4118); border-color: currentColor}
   footer a:hover {color: #ff7952}
   .pill:hover, #controls button:hover, #copy:hover {background: #ff6033; color: #151512; border-color: #ff6033}
   .project a:hover img {transform: scale(1.045)}
@@ -186,7 +208,9 @@ footer h2 {font-size: clamp(62px, 6.8vw, 104px)}
   .wrap {width: 88%}
   nav {height: 74px; gap: 10px}
   .brand {font-size: 18px; gap: 8px}
-  .brand img {width: 35px}
+  .brand svg {width: 35px}
+  .nav-actions {gap: 9px}
+  #theme {width: 38px; height: 38px}
   .talk {font-size: 13px; padding-inline: 15px; height: 38px}
   .intro .wrap {padding-block: 42px calc(62vw + 16px)}
   .mountain {width: 106%; right: 0; mask-image: linear-gradient(to bottom, transparent 0%, black 17%)}
@@ -232,17 +256,26 @@ footer h2 {font-size: clamp(62px, 6.8vw, 104px)}
   #controls button {height: 40px; width: 40px}
   .bottom {gap: 16px; font-size: 13px}
 }
-@media (max-width: 400px) {
+@media (max-width: 430px) {
+  nav, .nav-actions {gap: 8px}
   .brand {font-size: 16px}
-  .brand img {width: 30px}
+  .brand svg {width: 30px}
   .talk {padding-inline: 12px; gap: 6px}
+  .menu {width: 34px}
+}
+@media (max-width: 400px) {
   .actions .pill {padding-inline: 13px; gap: 6px}
   .social a {width: 34px}
   .bottom a:last-child {margin-left: 0}
 }
+@media (max-width: 389px) {
+  .talk svg {display: none}
+}
 @media (max-width: 360px) {
+  nav.wrap {width: 92%}
+  nav, .nav-actions {gap: 6px}
+  .brand {font-size: 15px; gap: 6px}
   .actions {flex-wrap: wrap}
   .menu {width: 28px}
-  .talk svg {display: none}
   .email {font-size: 17px}
 }

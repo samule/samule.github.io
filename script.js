@@ -1,5 +1,37 @@
 const find = selector => document.querySelector(selector);
 
+const root = document.documentElement;
+const theme = find('#theme');
+const artwork = [...document.querySelectorAll('img[data-night]')];
+artwork.forEach(img => img.dataset.day = img.getAttribute('src'));
+
+function setTheme(night) {
+  root.classList.toggle('night', night);
+  theme.setAttribute('aria-pressed', night);
+  theme.title = night ? 'Switch to day mode' : 'Switch to night mode';
+  find('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
+  artwork.forEach(img => {
+    const src = night ? img.dataset.night : img.dataset.day;
+    if (img.getAttribute('src') !== src) img.src = src;
+  });
+}
+setTheme(root.classList.contains('night'));
+theme.hidden = false;
+theme.onclick = () => {
+  const night = !root.classList.contains('night');
+  try {
+    localStorage.setItem('portfolio-theme', night ? 'night' : 'day');
+  } catch {}
+  if (document.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.startViewTransition(() => {
+      setTheme(night);
+      return Promise.allSettled(artwork.map(img => img.decode()));
+    });
+  } else {
+    setTheme(night);
+  }
+};
+
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit'
 });
